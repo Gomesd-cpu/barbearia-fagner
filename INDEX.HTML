@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbearia do Fagner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav id="nav-sistema" class="hidden">
+        <span>Olá, <strong id="user-nome"></strong></span>
+        <button onclick="logout()" class="logout-btn">Sair</button>
+    </nav>
+
+    <header>
+        <h1>Barbearia do Fagner</h1>
+    </header>
+
+    <section id="auth-screen" class="auth-container">
+        <div id="login-box">
+            <h2>Login</h2>
+            <input type="email" id="login-email" placeholder="E-mail">
+            <input type="password" id="login-senha" placeholder="Senha">
+            <button class="btn-primary" onclick="login()">Entrar</button>
+            <p>Não tem conta? <a href="#" onclick="toggleAuth()">Registre-se</a></p>
+        </div>
+
+        <div id="register-box" class="hidden">
+            <h2>Registro</h2>
+            <input type="text" id="reg-nome" placeholder="Nome Completo">
+            <input type="text" id="reg-tel" placeholder="Telefone (ex: 11999999999)">
+            <input type="email" id="reg-email" placeholder="E-mail">
+            <input type="password" id="reg-senha" placeholder="Senha">
+            <button class="btn-primary" onclick="registrar()">Criar Conta</button>
+            <p>Já tem conta? <a href="#" onclick="toggleAuth()">Faça Login</a></p>
+        </div>
+    </section>
+
+    <main id="main-content" class="main-container hidden">
+        <section class="card" id="section-agendamento">
+            <h2>Agendar Atendimento</h2>
+            <form id="agendamento-form">
+                <div class="input-group"><label>Data</label><input type="date" id="data-agendamento" required></div>
+                <div class="input-group"><label>Horário</label><select id="horario" required></select></div>
+                <div class="input-group"><label>Serviços:</label><div id="servicos-lista" class="servicos-container"></div></div>
+                <div class="input-group"><label>Produto Extra</label><select id="produto"></select></div>
+                <button type="submit" class="btn-primary">Finalizar Agendamento</button>
+            </form>
+        </section>
+
+        <section class="card" id="section-meus-agendamentos">
+            <h2>Meus Agendamentos</h2>
+            <ul id="lista-cliente" class="atendimento-lista"></ul>
+        </section>
+
+        <section class="card hidden" id="section-caixa">
+            <h2>Controle de Caixa (Admin)</h2>
+            <ul id="lista-admin" class="atendimento-lista"></ul>
+            <div class="resumo-caixa">
+                <span>Total:</span><strong id="total-valor">R$ 0,00</strong>
+            </div>
+            <button onclick="limparFluxo()" class="btn-danger">Zerar Sistema</button>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
